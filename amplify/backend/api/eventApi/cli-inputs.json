@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "paths": {
+    "/events": {
+      "name": "/events",
+      "lambdaFunction": "adminEventsHandler",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create",
+          "read",
+          "update",
+          "delete"
+        ]
+      }
+    },
+    "/events/broadcast": {
+      "name": "/events/broadcast",
+      "lambdaFunction": "broadcastHandler",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create"
+        ]
+      }
+    },
+    "/events/register": {
+      "name": "/events/register",
+      "lambdaFunction": "registrationHandler",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create"
+        ]
+      }
+    },
+    "/registrations": {
+      "name": "/registrations",
+      "lambdaFunction": "myRegistrationsHandler",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "read"
+        ]
+      }
+    },
+    "/registrations/cancel": {
+      "name": "/registrations/cancel",
+      "lambdaFunction": "cancellationHandler",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "delete"
+        ]
+      }
+    }
+  }
+}

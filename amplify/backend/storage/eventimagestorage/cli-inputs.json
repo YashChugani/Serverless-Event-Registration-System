@@ -1,0 +1,16 @@
+{
+  "resourceName": "eventimagestorage",
+  "policyUUID": "ca629860",
+  "bucketName": "eventregsystem59a5b4da9ae94444a3e40be533397b80",
+  "storageAccess": "authAndGuest",
+  "guestAccess": [
+    "READ"
+  ],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ",
+    "DELETE"
+  ],
+  "triggerFunction": "NONE",
+  "groupAccess": {}
+}

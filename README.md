@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Serverless Event Registration System (AWS)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a complete, full-stack serverless web application for managing and registering for events. It's built with React and a suite of AWS services, including AWS Lambda, API Gateway, DynamoDB, Cognito, and SES.
 
-## Available Scripts
+**Live Demo URL:** `https://dev.d2hx4ro27lanrp.amplifyapp.com`
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Core Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### User Features
+* **Authentication:** Secure user sign-up, sign-in, and email verification powered by Amazon Cognito.
+* **Event Browsing:** View a list of all available events, with filtering by category.
+* **Event Registration:** Register for an event with available seats.
+* **Automated Waitlist:** If an event is full, users are automatically added to a waitlist.
+* **My Registrations:** A personal dashboard to view all registered and waitlisted events.
+* **Cancellations:** Users can cancel their registration or waitlist spot.
+* **Email Notifications:** Receive confirmation emails for registration, waitlisting, and promotion.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Admin Features
+* **Secure Dashboard:** An "Admin" page accessible only to users in the "Admins" Cognito group.
+* **Event CRUD:** Admins can create new events (with image uploads to S3), read all events, and delete events.
+* **Event Ownership:** Admins can only delete events that they created.
+* **Email Broadcast:** Admins can send a broadcast email to all registered attendees of a specific event.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Key Technical Features
 
-### `npm run build`
+* **Serverless Backend:** All logic is handled by AWS Lambda functions. No servers to manage.
+* **Concurrency-Safe:** Uses DynamoDB Transactions to prevent two users from booking the last seat at the same time (race condition solved).
+* **Event-Driven:** Uses DynamoDB Streams to asynchronously trigger a Lambda function (`waitlistProcessor`) to promote waitlisted users when a spot opens. This decouples the logic and ensures a fast experience for the user who is cancelling.
+* **Multi-Layer Security:**
+    1.  **Cognito:** Manages user identity.
+    2.  **API Gateway:** A manually configured Cognito Authorizer validates the user's ID token on every API call.
+    3.  **Lambda:** Function logic performs fine-grained business-level checks (e.g., "is user in Admins group?", "is user the `creatorId`?").
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## AWS Services Used
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* **AWS Amplify (CLI & Hosting):** For project setup and deploying the React frontend.
+* **Amazon Cognito:** For user authentication and role management (Admins vs. Users).
+* **Amazon API Gateway:** Provides the REST API "front door" and request authorization.
+* **AWS Lambda:** Runs all backend business logic (Node.js).
+* **Amazon DynamoDB:** NoSQL database for `Events-table` and `Registrations-table`.
+* **DynamoDB Streams:** Triggers the waitlist promotion Lambda.
+* **Amazon S3:** For storing event banner images.
+* **Amazon SES:** For all transactional emails.
+* **Amazon CloudWatch:** For logging and debugging Lambda functions.
+* **Amazon IAM:** For managing all service permissions.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## How to Run Locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1.  Clone the repository.
+2.  Run `npm install`.
+3.  You must have the Amplify CLI installed (`npm install -g @aws-amplify/cli`) and configured (`amplify configure`).
+4.  Run `amplify pull` to fetch the backend definition (you may need the App ID from the Amplify Console).
+5.  Run `npm start` to launch the React application locally.

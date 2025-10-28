@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "auth": {
+      "eventregsystem1c89796d": [
+        "read"
+      ]
+    },
+    "storage": {
+      "eventimagestorage": [
+        "read",
+        "update"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}
